@@ -1,5 +1,5 @@
 -- [setup]
--- Prepare a separate test meme.
+-- Подготавливаем отдельный тестовый мем.
 DELETE FROM memes
 WHERE title = 'lab4_race_fixed_test';
 
@@ -40,6 +40,7 @@ COMMIT;
 COMMIT;
 
 -- [check]
+-- Проверяем, что сохранённый индекс совпадает с рассчитанным.
 SELECT (
     (SELECT viral_index
      FROM memes
@@ -54,5 +55,6 @@ SELECT (
 -- expect: true
 
 -- [cleanup]
+-- Удаляем тестовый мем.
 DELETE FROM memes
 WHERE title = 'lab4_race_fixed_test';

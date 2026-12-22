@@ -1,4 +1,4 @@
--- Lab 4: protect meme activity from concurrent changes.
+-- Лаба 4: защита активности мемов от одновременных изменений.
 CREATE OR REPLACE FUNCTION check_meme_activity_target()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -12,7 +12,7 @@ BEGIN
     FOR UPDATE;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'мем с id % не найден: нельзя зарегистрировать активность', NEW.meme_id;
+        RAISE EXCEPTION 'мем c id % не найден: нельзя зарегистрировать активность', NEW.meme_id;
     END IF;
 
     RETURN NEW;
