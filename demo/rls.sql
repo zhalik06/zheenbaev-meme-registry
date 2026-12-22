@@ -20,3 +20,4 @@ RESET ROLE;
 -- 3. Проверяем, что суперпользователь видит все мемы.
 SELECT count(*) FROM memes;
 -- expect: value 10
+
